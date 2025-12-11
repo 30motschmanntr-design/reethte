@@ -1,0 +1,26 @@
+<button id="openTabBtn">Open Tab</button>
+<button id="loadGuiBtn">Load gui.js in Tab</button>
+
+<script>
+let targetTab = null;
+
+// Step 1: Open a new tab
+document.getElementById('openTabBtn').addEventListener('click', () => {
+    targetTab = window.open('about:blank', '_blank');
+    if(targetTab) {
+        targetTab.document.write('<h2>Waiting to load gui.js…</h2>');
+    }
+});
+
+// Step 2: Inject gui.js into that tab
+document.getElementById('loadGuiBtn').addEventListener('click', () => {
+    if(!targetTab) return alert('Open the tab first!');
+    
+    const script = targetTab.document.createElement('script');
+    script.src = 'gui.js'; // path to your gui.js
+    script.onload = () => console.log('gui.js loaded in target tab');
+    script.onerror = () => targetTab.document.body.innerHTML = '❌ Failed to load gui.js';
+    
+    targetTab.document.body.appendChild(script);
+});
+</script>
